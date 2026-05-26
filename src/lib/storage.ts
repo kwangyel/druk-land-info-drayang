@@ -1,7 +1,7 @@
 import { MOCK_PLOTS } from "@/data/mockLand";
 import type { DemoUser, LandPlot } from "@/types/land";
 
-const PLOTS_STORAGE_KEY = "druk-land-demo/plots";
+const PLOTS_STORAGE_KEY = "druk-land-demo/plots-v2";
 const USER_STORAGE_KEY = "druk-land-demo/user";
 
 export function readPlotsFromStorage(): LandPlot[] {

@@ -36,7 +36,7 @@ export default function SaleShareCard({ plot, verifyUrl }: SaleShareCardProps) {
         <p className="text-sm opacity-90">{plot.location}</p>
         <div className="mt-3 rounded bg-black/20 p-3 text-sm">
           <p>Verification Link</p>
-          <p className="truncate">{verifyUrl}</p>
+          <p className="break-all leading-relaxed">{verifyUrl}</p>
         </div>
       </div>
       <button

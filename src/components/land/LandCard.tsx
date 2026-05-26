@@ -19,7 +19,7 @@ export default function LandCard({ plot }: { plot: LandPlot }) {
         </span>
       </div>
 
-      <div className="h-44 overflow-hidden rounded-lg">
+      <div className="relative z-0 h-44 overflow-hidden rounded-lg">
         <PlotMap coordinates={plot.coordinates} className="h-full w-full" />
       </div>
 

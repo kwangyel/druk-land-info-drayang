@@ -28,7 +28,7 @@ export default function TrustCertificate({ plot }: { plot: LandPlot }) {
         <p>Status: {plot.status}</p>
       </div>
 
-      <div className="h-64 overflow-hidden rounded-xl">
+      <div className="relative z-0 h-64 overflow-hidden rounded-xl">
         <PlotMap coordinates={plot.coordinates} className="h-full w-full" tilt />
       </div>
 
