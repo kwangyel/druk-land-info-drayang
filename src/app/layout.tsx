@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Druk Land Info Demo",
-  description: "Owner and buyer verification demo for land trust workflows.",
+  title: "Druk Land · Bhutan Land Registry Demo",
+  description: "Minimalist demo for trusted land records, owner dashboards, and buyer verification in Bhutan.",
 };
 
 export default function RootLayout({
