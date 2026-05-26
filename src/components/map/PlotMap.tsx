@@ -25,8 +25,9 @@ export default function PlotMap({ coordinates, className, tilt = false }: PlotMa
       scrollWheelZoom: false,
     });
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    L.tileLayer("https://mt{s}.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}", {
+      subdomains: ["0", "1", "2", "3"],
+      attribution: "&copy; Google",
     }).addTo(map);
 
     const polygon = L.polygon(coordinates, { color: "#22c55e", weight: 3 }).addTo(map);

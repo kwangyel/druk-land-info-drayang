@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { DemoUser, LandPlot } from "@/types/land";
 import {
   clearUserFromStorage,
@@ -21,21 +21,20 @@ interface LandContextValue {
 
 const LandContext = createContext<LandContextValue | undefined>(undefined);
 
-function getInitialPlots() {
-  return typeof window === "undefined" ? [] : readPlotsFromStorage();
-}
-
-function getInitialUser() {
-  return typeof window === "undefined" ? null : readUserFromStorage();
-}
-
 export function LandProvider({ children }: { children: React.ReactNode }) {
-  const [plots, setPlots] = useState<LandPlot[]>(getInitialPlots);
-  const [user, setUser] = useState<DemoUser | null>(getInitialUser);
+  const [plots, setPlots] = useState<LandPlot[]>([]);
+  const [user, setUser] = useState<DemoUser | null>(null);
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    setPlots(readPlotsFromStorage());
+    setUser(readUserFromStorage());
+    setIsReady(true);
+  }, []);
 
   const value = useMemo<LandContextValue>(() => {
     return {
-      isReady: true,
+      isReady,
       plots,
       user,
       login: (email) => {
@@ -57,7 +56,7 @@ export function LandProvider({ children }: { children: React.ReactNode }) {
         });
       },
     };
-  }, [plots, user]);
+  }, [isReady, plots, user]);
 
   return <LandContext.Provider value={value}>{children}</LandContext.Provider>;
 }
